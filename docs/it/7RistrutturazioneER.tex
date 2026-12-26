@@ -1,0 +1,206 @@
+{\fontsize{9pt}{14pt}\selectfont \textbf{Attributo "NumeroGiorni"}} \\
+Abbiamo identificato l'attributo \texttt{NumeroGiorni} all'interno dell'entità \textbf{Prenotazione} come ridondante. Risulta essere una ridondanza in quanto è ottenibile dalla differenza tra la data di termine e la data di inizio della prenotazione. Tuttavia risulta utile ai fini di evitare Ripetizioni di calcoli da parte del DBMS quando avvengono letture della prenotazione. \\[2em]
+{\fontsize{9pt}{14pt}\selectfont \textbf{Attributo "TrattamentiDisponibili"}} \\
+Abbiamo identificato l'attributo \texttt{TrattamentiDisponibili} all'interno dell'entità \textbf{StrutturaRicettiva} come ridondante. Risulta essere una ridondanza in quanto è ottenibile dalla somma dei servizi disponibili per quella determinata struttura ricettiva. Tuttavia risulta utile ai fini di evitare Ripetizioni di calcoli da parte del DBMS quando vengono mostrate all'utente le varie \textbf{StruttureRicettive}. \\[2em]
+{\fontsize{9pt}{14pt}\selectfont \textbf{Attributo "ValutazioneMedia"}} \\
+Abbiamo identificato l'attributo \texttt{ValutazioneMedia} all'interno dell'entità \textbf{Itinerario} come ridondante. \\[2em]
+L'attributo memorizza la media delle valutazioni di un itinerario affinché non sia necessario ricalcolarlo ogni volta.
+
+\small
+\begin{table}[H]
+\centering
+\begin{longtable}{|p{1cm}|p{4cm}|p{1cm}|p{3cm}|p{4cm}|}
+\hline
+\textbf{\#} & \textbf{Operazione} & \textbf{Tipo} & \textbf{Frequenza} & \textbf{Motivazione} \\
+\hline
+24 & \textbf{Aggiunta di una valutazione di un itinerario} & I & 17.500 Al giorno & Operazione di inserimento di una valutazione ad un itinerario. \\
+\hline
+25 & \textbf{Visualizzazione di una valutazione media di un itinerario} & I & 55.000 Al giorno & Operazione tramite viene mostrato all'utente la valutazione media di un itinerario. \\
+\hline
+26 & \textbf{Modifica di una valutazione di un itinerario} & I & 2.500 Al giorno & Operazione di modifica di una valutazione di un itinerario. \\
+\hline
+\end{longtable}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{media/ValutazioneConRidondanza.png}
+    \caption{In presenza di ridondanza}
+  \end{minipage}
+  \hspace{0.05\textwidth} % spazio tra le due immagini
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{media/ValutazioneSenzaRidondanza.png}
+    \caption{Senza la ridondanza}
+  \end{minipage}
+\end{figure}
+
+
+\newpage
+\subsection*{Tavola degli accessi}
+
+Prendiamo in considerazione le operazioni relative alle valutazioni \\
+Più precisamente osserviamo: \textbf{Aggiunta}, \textbf{Modifica} di una valutazione e \textbf{Visualizzazione} di una Valutazione media. \\
+
+\subsubsection{Accessi per la Visualizzazione di Valutazioni Medie}
+
+\begin{table}[H]
+\centering
+\caption{In assenza di Ridondanza.}
+\begin{longtable}{|p{2.5cm}|p{2.5cm}|p{4cm}|p{2cm}|}
+\hline
+\textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+\hline
+Valutazione & Relazione & \textit{Numero di Itinerari $\cdot$ Numero di Valutazioni} & Lettura \\
+\hline
+\end{longtable}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{In presenza di Ridondanza.}
+\begin{longtable}{|p{2.5cm}|p{2.5cm}|p{4cm}|p{2cm}|}
+\hline
+\textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+\hline
+Itinerari & Entità & \textit{Numero di Itinerari} & Lettura \\
+\hline
+\end{longtable}
+\end{table}
+
+\subsubsection{Accessi per la Aggiunta/Modifica di Valutazioni}
+
+\begin{table}[H]
+\centering
+\caption{In assenza di Ridondanza.}
+\begin{longtable}{|p{2.5cm}|p{2.5cm}|p{4cm}|p{2cm}|}
+\hline
+\textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+\hline
+Valutazione & Relazione & \textit{Numero di Aggiunte/Modifiche valutazioni} & Scrittura \\
+\hline
+\end{longtable}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{In presenza di Ridondanza.}
+\begin{longtable}{|p{2.5cm}|p{2.5cm}|p{4cm}|p{2cm}|}
+\hline
+\textbf{Concetto} & \textbf{Costrutto} & \textbf{Accessi} & \textbf{Tipo} \\
+\hline
+Valutazione & Relazione & \textit{Numero di Aggiunte/Modifiche valutazioni} & Scrittura \\
+\hline
+Itinerari & Entità & \textit{Numero di Itinerari} & Scrittura \\
+\hline
+\end{longtable}
+\end{table}
+\newpage
+%\vspace{0.5em}
+\subsection*{Analisi complessità temporale e spaziale:}
+\vspace{0.25em}
+\subsubsection*{Senza ridondanza}
+
+\begin{itemize}
+  \item \textbf{Complessità temporale visualizzazione Valutazione Media:}
+
+  Vengono effettuate un totale di circa 55.000 visualizzazioni delle valutazioni medie (tramite liste di itinerari). 
+  \begin{flushleft}
+    \hspace{1em} $Visualizzazione\ di\ una\ Valutazione\ media \approx 55.000$ \\
+    \hspace{1em} $Itinerari\ per\ Parco \approx 11$ \\
+    \hspace{1em} $Valutazioni\ per\ itinerario \approx 3500$
+  \end{flushleft}
+    
+  $$55.000 \cdot 11 \cdot 3500 \approx 2.117.500.000$$ 
+  \item \textbf{Complessità temporale Aggiunta o Modifica:}
+
+  Vengono effettuate un totale di circa 2.500 modifiche e 500 rimozioni di valutazioni per un totale di 3000 operazioni. 
+  \begin{flushleft}
+    \hspace{1em} $Aggiunta\ e\ modifica\ \approx 3.000$ \\
+  \end{flushleft}
+    
+  $$ 2500 + 500 \approx 3.000$$ 
+  \item \textbf{Complessità spaziale:}
+  \begin{flushleft}
+    \hspace{1em} $Valutazioni\ per\ itinerario \approx 3500$ \\
+    \hspace{1em} $Itinerari \approx 10.000$ \\
+    \hspace{1em} $Dimensione\ Small\ Integer\ in\ Bytes: 2$ \\
+  \end{flushleft}
+  $$10.000 \:\cdot 3500 \:\cdot 2\ B \approx 67\ MB$$ 
+  
+\end{itemize}
+
+\newpage
+
+\subsubsection*{Con ridondanza}
+
+\begin{itemize}
+  \item \textbf{Complessità temporale Valutazione Media:}
+
+  Vengono effettuate un totale di circa 55.000 visualizzazioni delle valutazioni medie (tramite liste di itinerari). 
+  \begin{flushleft}
+    \hspace{1em} $Visualizzazione\ di\ una\ Valutazione\ media \approx 55.000$ \\
+    \hspace{1em} $Itinerari\ per\ Parco \approx 11$ \\
+  \end{flushleft}
+    
+  $$55.000 \:\cdot 11 \approx 605.000$$ 
+  \item \textbf{Complessità temporale Aggiunta o Modifica:}
+
+  Vengono effettuate un totale di circa 2.500 modifiche e 500 rimozioni di valutazioni per un totale di 3000 operazioni. 
+  \begin{flushleft}
+    \hspace{1em} $Aggiunta\ e\ modifica\ \approx 3.000$ \\
+    \hspace{1em} $Aggiornamento\ Valutazione\ Media\ \approx 3.000$ \\
+  \end{flushleft}
+    
+  $$ 3.000 \cdot 3.000 \approx 9.000.000$$ 
+  \item \textbf{Complessità spaziale:}
+  \begin{flushleft}
+    \hspace{1em} $Valutazioni\ per\ itinerario \approx 3500$ \\
+    \hspace{1em} $Itinerari \approx 10.000$ \\
+    \hspace{1em} $Dimensione\ Small\ Integer\ in\ Bytes: 2$ \\
+    \hspace{1em} $Dimensione\ Decimal\ in\ Bytes: 8$ \\
+  \end{flushleft}
+  $$10.000 \:\cdot 3500 \:\cdot 2\ B \approx 67\ MB$$   
+  $$10.000 \:\cdot 8\ B \approx 78\ KB$$ 
+  $$67\ MB + 78\ KB  = 67\ MB$$
+  
+\end{itemize} 
+\vspace{3em}
+    
+%\vspace{0.5em}
+\newpage
+\subsubsection*{Differenza computazionale:}
+
+$Complessita\ Temporale\ Visualizzazione\ senza\ Ridondanza: 2.117.500.000$ \\
+$Complessita\ Temporale\ Visualizzazione\ con\ Ridondanza: 605.000$ \\
+$Complessita\ Temporale\ Aggiunta/modifica\ senza\ Ridondanza: 3.000$ \\
+$Complessita\ Temporale\ Aggiunta/modifica\ con\ Ridondanza: 9.000.000$ \\
+$Complessita\ Spaziale\ senza\ Ridondanza: 67 MB$ \\
+$Complessita\ Spaziale\ con\ Ridondanza: 67 MB$ \\
+
+
+\begin{flushleft}
+  \hspace{1em} Differenza temporale assoluta per la visualizzazione:
+  $$2.117.500.000 - 605.000 = 2.116.895.000$$
+
+  \hspace{1em} Differenza temporale percentuale per la visualizzazione:
+  $$\frac{2.117.500.000 - 605.000}{2.117.500.000} \cdot 100 \approx 99.97\%$$
+
+  \hspace{1em} Differenza temporale assoluta per aggiunta/modifica:
+  $$9.000.000 - 3.000 = 8.997.000$$
+
+  \hspace{1em} Differenza temporale percentuale per aggiunta/modifica:
+  $$\frac{9.000.000 - 3.000}{9.000.000} \cdot 100 \approx 99.97\%$$
+
+  \hspace{1em} Differenza spaziale assoluta:
+  $$67\ MB - 67\ MB = 0\ MB$$
+
+  \hspace{1em} Differenza spaziale percentuale:
+  $$\frac{67}{67} \cdot 100 = 100\%$$
+\end{flushleft}
+\vspace{3em}
+L’introduzione della ridondanza comporta un netto miglioramento dell’efficienza nelle operazioni di visualizzazione, a fronte di un moderato aumento della complessità temporale per le operazioni di aggiunta e modifica. La complessità spaziale rimane sostanzialmente invariata. Tali costi risultano comunque marginali e ampiamente giustificati dai benefici prestazionali ottenuti nelle operazioni di uso più frequente e rilevante per l’utente finale, ovvero la visualizzazione.
+
+\newpage

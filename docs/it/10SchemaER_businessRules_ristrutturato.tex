@@ -1,0 +1,17 @@
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.1\textwidth]{media/SchemaERRistrutturato.pdf}
+\end{figure}
+\subsection*{Business Rules}
+\textit{Ecco un elenco esaustivo di tutte le business rules dopo la ristrutturazione:}
+\begin{itemize}
+    \item L'entità \textbf{Prenotazione} a seguito della rimozione della generalizzazione presenta un attributo booleano \texttt{TipoPrenotazione}, il quale se ha valore 0, indica che la prenotazione è riguardante le \textbf{StruttureRicettive}, altrimenti indica l'uso per l'entità \textbf{Tour}, con relative associazioni.
+    \item L'entità \textbf{BloccoOrario} a seguito della rimozione della generalizzazione presenta un attributo booleano \texttt{TipoOrario}, il quale se ha valore 0, indica che l'orario è un \textbf{OrarioNormale}, altrimenti è un \textbf{OrarioEccezione}, con relative associazioni.
+    \item L'entità \textbf{Periodo} a seguito della rimozione della generalizzazione una ulteriore associazione \texttt{AppartienePeriodo}, tramite cui è collegata all'entità \textbf{TipoPeriodo} la quale presenta 4 Tuple staticamente impostante con valori: \textbf{[CentroVisita, Parco, Tour, Guida]}, tramite i quali si identifica l'associazione corretta da utilizzare.
+    \item L'entità \textbf{Persona} a seguito della rimozione della generalizzazione una ulteriore associazione \texttt{AppartienePersona}, tramite cui è collegata all'entità \textbf{TipoPersona} la quale presenta 4 Tuple staticamente impostante con valori: \textbf{[Amministratore, GestoreParco, Guida, User]}, tramite i quali si identifica l'associazione corretta da utilizzare.
+    \item Il client utilizza i campi/associazioni di \texttt{Tipo} al fine di permettere ad ogni \textbf{Persona} solamente l'esecuzione delle operazioni ad esso legato. Esempio: Solamente una \textbf{Persona} con ruolo \textbf{User} può aggiungere una valutazione a una \textbf{Persona} con ruolo \textbf{Guida}.
+
+    
+\end{itemize}
+
+\newpage

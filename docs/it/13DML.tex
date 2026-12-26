@@ -1,0 +1,26 @@
+%\inputminted[fontsize=\small, linenos, breaklines]{sql}{sql/DML.sql}
+\lstset{
+	literate={à}{{\`a}}1
+	{è}{{\`e}}1
+	{é}{{\'e}}1
+	{ì}{{\`i}}1
+	{ò}{{\`o}}1
+	{ù}{{\`u}}1
+	{È}{{\'E}}1
+}
+\lstinputlisting[
+  language=SQL,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{orange},
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  escapeinside={(*@}{@*)},
+  literate={\$}{{\$}}1,
+  breaklines=true,
+  breakatwhitespace=true,
+]{../../sql/DML.sql}
+
+\newpage

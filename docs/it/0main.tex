@@ -1,0 +1,101 @@
+\pdfminorversion=7 % accetta i PDF 1.7 in media/
+\documentclass[a4paper]{report}
+%\usepackage[a4paper, margin=0.8in]{geometry}
+\usepackage{fullpage}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{listings}
+% lettere accentate nei listati (pdflatex): vale anche se altrove c'è un literate=
+\makeatletter
+\lst@AddToHook{SelectCharTable}{%
+	\lst@Literate
+	{à}{{\`a}}1 {è}{{\`e}}1 {é}{{\'e}}1 {ì}{{\`\i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+	{À}{{\`A}}1 {È}{{\`E}}1 {É}{{\'E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+	{’}{{'}}1 {‘}{{`}}1 {“}{{``}}1 {”}{{''}}1 {–}{{--}}1 {°}{{\textdegree}}1
+	{}\relax\z@}
+\makeatother
+\usepackage{xcolor}
+\usepackage[italian]{babel}
+\usepackage{amsfonts, amssymb, amsmath, setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{float} % va caricato prima di hyperref
+\usepackage[hidelinks]{hyperref}
+\usepackage{minted}
+
+%\usepackage[a4paper, left=1.5in, right=1.5in, top=1.5in, bottom=1.5in]{geometry}
+\title{
+	Progetto: Database sui parchi nazionali
+	
+	Basi di dati 2024/25
+}
+\author{
+	Brescia Edoardo \\
+}
+
+\date{3 luglio 2025}
+
+% = = = = = = = = = = = = = = = = = = = =
+
+\begin{document}
+	\hypersetup{pageanchor=false} % evita il doppione page.I
+	
+	%macro
+	% = = = = = = = = = = = = = = = =
+	\pagenumbering{Roman}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.5\textwidth]{media/Unito-logo.pdf}
+	\end{figure}
+	
+	\maketitle
+	\thispagestyle{empty}
+	\newpage
+	
+	\tableofcontents
+	\clearpage
+	\pagenumbering{arabic}
+	\hypersetup{pageanchor=true}
+	\chapter{Progettazione Concettuale}
+	\section{Requisiti Iniziali}
+	\input{1Requisiti_iniziali.tex}
+	\section{Glossario dei termini}
+	\input{2Glossario_termini.tex}
+	\input{2Allungamento_tab_glossario.tex}
+	\input{2Allungamento_tab_glossario_2}
+	\section{Requisiti rivisti e strutturati in gruppi di frasi omogenee}
+	\input{3Requisiti_rivisti.tex}
+	\section{Schema E-R principale + business rules}
+	\input{4SchemaER_businessRules.tex}
+	\chapter{Progettazione Logica}
+	\section{Tavola dei volumi}
+	\input{5Tavola_volumi.tex}
+	\input{5Tavola_volumi_2.tex}
+	\input{5Tavola_volumi_3.tex}
+	\input{5Tavola_volumi_4.tex}
+	\section{Tavola delle operazioni}
+	\input{6Tavola_operazioni.tex}
+	\input{6Tavola_operazioni_2.tex}
+	\input{6Tavola_operazioni_3.tex}
+	\input{6Tavola_operazioni_4.tex}
+	\section{Ristrutturazione dello schema E-R}
+	\subsection{Analisi delle ridondanze}
+	\input{7RistrutturazioneER.tex}
+	\subsection{Eliminazione delle generalizzazioni}
+	\input{8EliminazioneGeneralizzazioni.tex}
+	\subsection{Scelta degli identificatori principali}
+	\input{9IdentificatoriPrincipali.tex}
+	\section{Schema E-R ristrutturato + business rules}
+	\input{10SchemaER_businessRules_ristrutturato.tex}
+	\section{Schema relazionale}
+	\input{11Schema_relazionale.tex}
+	\chapter{Implementazione}
+	\section{DDL di creazione del database}
+	\input{12DDL.tex}
+	\section{DML di popolamento di tutte le tabelle del database}
+	\input{13DML.tex}
+	\section{Qualche operazione di cancellazione e modifica}
+	\input{14Operazioni.tex}
+	\newpage
+\end{document}

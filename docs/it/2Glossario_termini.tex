@@ -1,0 +1,50 @@
+\small
+\begin{table}[H]
+\centering
+\begin{longtable}{|p{4cm}|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Termine} & \textbf{Descrizione} & \textbf{Sinonimi} & \textbf{Collegamenti} \\
+\hline
+\textbf{Persona} & Individuo incluso nel sistema, appartenente a varie categorie &  & Amministratore \newline
+GestoreParco \newline
+User \newline
+Guida \newline
+Prenotazione \newline
+Presenza \\
+\hline
+\textbf{Amministratore} & Responsabile della gestione tecnica lato server del sito &  & Persona \\
+\hline
+\textbf{GestoreParco} & Operatore attivo all’interno di un parco &  & Persona \newline
+Parco \\
+\hline
+\textbf{User} & Persona che può effettuare visite o prenotazioni & Utente & Persona \newline
+Guida\newline
+Itinerario \\
+\hline
+\textbf{Guida} & Professionista abilitato alle visite guidate &  & Persona \newline
+User \newline
+Tour \newline
+StoricoTour \\
+\hline
+\textbf{Prenotazione} & Memorizza i pernottamenti all’interno delle strutture &  & StrutturaRicettiva \newline
+Persona \\
+\hline
+\textbf{StrutturaRicettiva}& Insieme di strutture dedite al pernottamento degli utenti &  & Servizio \newline
+Indirizzo \newline
+Prenotazione \newline
+Certificazione \\
+\hline
+\textbf{Servizio}& Attività offerte dalle strutture ricettive & & StrutturaRicettiva \\ 
+\hline
+\textbf{Certificazione}& Riconoscimento assegnato alle strutture ricettiva/parchi & & StrutturaRicettiva \newline
+Parco \\ 
+\hline
+\textbf{Indirizzo} & Collocazione geografica delle strutture ricettive e dei parchi &  & StrutturaRicettiva \newline
+Parco \newline
+CentroVisita \\
+\hline
+
+\hline
+\end{longtable}
+\end{table}
+

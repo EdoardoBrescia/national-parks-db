@@ -1,0 +1,177 @@
+\begin{itemize}
+    \item Persona(\underline{CF}, Nome, Cognome, Email, Username, PWD, Licenza, Abilitata, TipoContratto, AnnoAssunzione, Cancellato, TipoPersona, CodParco)
+
+    \begin{itemize}
+          \item Persona(TipoPersona) \textbf{referenzia} TipoPersona(Nome)
+          \item Persona(CodParco) \textbf{referenzia} Parco(CodiceIdentificativo)
+    \end{itemize}
+    
+    \item ValutazioneGuida(\underline{CFUser, CFGuida}, Valutazione, Commento)
+
+    \begin{itemize}
+          \item ValutazioneGuida(CFUser) \textbf{referenzia} Persona(CF)
+          \item ValutazioneGuida(CFGuida) \textbf{referenzia} Persona(CF)
+    \end{itemize}
+    
+    \item TipoPersona(\underline{Nome})
+
+     \item Presenza(\underline{CF, CodStoricoTour}, TipoUtente)
+
+     \begin{itemize}
+          \item Presenza(TipoUtente) \textbf{referenzia} TipoUtente(Nome)
+          \item Presenza(CF) \textbf{referenzia} Persona(CF)
+          \item Presenza(CodStoricoTour) \textbf{referenzia} StoricoTour(Cod)
+    \end{itemize}
+    
+    \item TipoUtente(\underline{Nome})
+
+    \item StoricoTour(\underline{Cod}, OrarioEntrata, OrarioUscita, CodTour)
+
+    \begin{itemize}
+          \item StoricoTour(CodTour) \textbf{referenzia} Tour(Cod)
+    \end{itemize}
+
+    \item GuidaTour(\underline{Cod}, CodStoricoTour, CF)
+    
+    \begin{itemize}
+          \item GuidaTour(CodStoricoTour) \textbf{referenzia} StoricoTour(Cod)
+          \item GuidaTour(CF) \textbf{referenzia} Persona(CF)
+    \end{itemize}
+
+    \item Tour(\underline{Cod}, Nome, TempoStimato, Difficoltà, ModalitàPercorrenza)
+
+    \item Itinerario(\underline{CodParco, Nome}, NumDiKm, Segnaletica, PuntoPartenza, Destinazione, ValutazioneMedia)
+
+    \begin{itemize}
+          \item Itinerario(CodParco) \textbf{referenzia} Parco(CodiceIdentificativo)
+    \end{itemize}
+
+    \item Segue(\underline{CodTour, CodParco, Nome})
+
+    \begin{itemize}
+          \item Segue(CodTour) \textbf{referenzia} Tour(Cod)
+          \item Segue(CodParco) \textbf{referenzia} Itinerario(CodParco)
+          \item Segue(Nome) \textbf{referenzia} Itinerario(Nome)
+    \end{itemize}
+
+    \item ValutazioneItinerario(\underline{Cod}, Valutazione, Commento, CodParco, Nome, CF)
+
+    \begin{itemize}
+          \item ValutazioneItinerario(CodParco) \textbf{referenzia} Itinerario(CodParco)
+          \item ValutazioneItinerario(Nome) \textbf{referenzia} Itinerario(Nome)
+          \item ValutazioneItinerario(CF) \textbf{referenzia} Persona(CF)
+    \end{itemize}
+
+    \item Abilita(\underline{CodTour, CF})
+
+    \begin{itemize}
+          \item Abilita(CodTour) \textbf{referenzia} Tour(Cod)
+          \item Abilita(CF) \textbf{referenzia} Persona(CF)
+    \end{itemize}
+
+    \item Prenotazione(\underline{Cod}, CodPagamento, NumeroOspiti, DataInizio, DataFine, NumeroGiorni, Accettata, TipoPrenotazione, CodStruttura, CodTour)
+
+    \begin{itemize}
+          \item Prenotazione(CodStruttura) \textbf{referenzia} StrutturaRicettiva(Cod)
+          \item Prenotazione(CodTour) \textbf{referenzia} Tour(Cod)
+    \end{itemize}
+
+    \item Effettua(\underline{CF, CodPrenotazione})
+
+    \begin{itemize}
+          \item Effettua(CF) \textbf{referenzia} Persona(CF)
+          \item Effettua(CodPrenotazione) \textbf{referenzia} Prenotazione(Cod)
+    \end{itemize}
+
+    \item StrutturaRicettiva(\underline{Cod}, Nome, Email, NumeroTelefono, TrattamentiDisponibili, ImpegniEcologici, CodIndirizzo)
+
+    \begin{itemize}
+          \item StrutturaRicettiva(CodIndirizzo) \textbf{referenzia} Indirizzo(Cod)
+    \end{itemize}
+
+    \item Servizio(\underline{Nome, CodStrutturaRicettiva}, Gruppi, BreveDescrizione, Categoria)
+
+    \begin{itemize}
+          \item Servizio(CodStrutturaRicettiva) \textbf{referenzia} StrutturaRicettiva(Cod)
+    \end{itemize}
+
+    \item Indirizzo(\underline{Cod}, CodComune, CAP, Via, NumeroCivico)
+
+    \begin{itemize}
+          \item Indirizzo(CodComune) \textbf{referenzia} Comune(Cod)
+    \end{itemize}
+    
+    \item Certificazione(\underline{Nome})
+    
+    \item CertificaStruttura(\underline{NomeCertificazione, CodStruttura})
+    
+    \begin{itemize}
+          \item CertificaStruttura(NomeCertificazione) \textbf{referenzia} Certificazione(Nome)
+          \item CertificaStruttura(CodStruttura) \textbf{referenzia} StrutturaRicettiva(Cod)
+    \end{itemize}
+        
+    \item CertificaParco(\underline{NomeCertificazione, CodParco})
+    
+    \begin{itemize}
+          \item CertificaParco(NomeCertificazione) \textbf{referenzia} Certifica(Nome)
+          \item CertificaParco(CodParco) \textbf{referenzia} Parco(CodiceIdentificativo)
+    \end{itemize}
+    
+     \item Parco(\underline{CodiceIdentificativo}, Nome, CodRegione, SuperficieTerrestre, SuperficieMarina, CostaKm, Ente, CodIndirizzo, TipoParco)
+     
+    \begin{itemize}
+          \item Parco(Ente) \textbf{referenzia} Ente(Nome)
+          \item Parco(CodIndirizzo) \textbf{referenzia} Indirizzo(Cod)
+          \item Parco(TipoParco) \textbf{referenzia} TipoParco(Nome)
+    \end{itemize}
+    
+     \item TipoParco(\underline{Nome},Descrizione)
+    
+     \item Provvedimento(\underline{Nome, CodParco}, Data)
+     
+    \begin{itemize}
+          \item Provvedimento(CodParco) \textbf{referenzia} Parco(CodiceIdentificativo)
+    \end{itemize}
+
+    \item Ente(\underline{Nome})
+    
+    \item CentroVisita(\underline{Cod}, Nome, Descrizione, Foto, CodIndirizzo, CodParco)
+    
+    \begin{itemize}
+          \item CentroVisita(CodParco) \textbf{referenzia} Parco(CodiceIdentificativo)
+          \item CentroVisita(CodIndirizzo) \textbf{referenzia} Indirizzo(Cod)
+    \end{itemize}
+
+    \item PaginaBlog(\underline{Titolo, CodParco}, Descrizione, Data, PathFoto)
+
+    \begin{itemize}
+          \item PaginaBlog(CodParco) \textbf{referenzia} Parco(CodiceIdentificativo)
+    \end{itemize}
+
+    \item TipoPeriodo(\underline{Nome})
+    
+    \item Periodo(\underline{Cod}, DataInizio, DataFine, TipoPeriodo, CodCentroVisita, CodParco, CodTour, CodGuida)
+
+    \begin{itemize}
+          \item Periodo(TipoPeriodo) \textbf{referenzia} TipoPeriodo(Nome)
+          \item Periodo(CodCentroVisita) \textbf{referenzia} CentroVisita(Cod)
+          \item Periodo(CodParco) \textbf{referenzia} Parco(CodiceIdentificativo)
+          \item Periodo(CodTour) \textbf{referenzia} Tour(Cod)
+          \item Periodo(CodGuida) \textbf{referenzia} Persona(CF)
+    \end{itemize}
+    
+    \item BloccoOrario(\underline{Cod}, OraInizio, OraFine, TipoBloccoOrario, NumeroGiorno, CodEccezione, CodPeriodo)
+    
+    \begin{itemize}
+          \item BloccoOrario(NumeroGiorno) \textbf{referenzia} TipoGiorno(NumeroGiorno)
+          \item BloccoOrario(CodEccezione) \textbf{referenzia} TipoEccezione(Cod)
+          \item BloccoOrario(CodPeriodo) \textbf{referenzia} Periodo(Cod)
+    \end{itemize}
+    
+    \item TipoGiorno(\underline{Numero}, Nome)
+
+    \item TipoEccezione(\underline{Cod}, Data, Descrizione)
+    
+\end{itemize}
+
+\newpage

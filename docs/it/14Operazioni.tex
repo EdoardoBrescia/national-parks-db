@@ -1,0 +1,34 @@
+%\inputminted[fontsize=\small, linenos, breaklines]{sql}{sql/Operazioni.sql}
+
+\lstinputlisting[
+  language=SQL,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{orange},
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  escapeinside={(*@}{@*)},  % per inserire LaTeX dentro listings se serve
+  literate={\$}{{\$}}1,
+]{../../sql/Operazioni.sql}
+
+\newpage
+
+\section{Operazione aggiuntiva: Trigger}
+
+È qui mostrato un esempio di trigger al fine di gestire la ridondanza mostrata in precedenza, il trigger viene scatenato quando vengono effettuate le operazioni di Insert, Update e Delete.
+La funzione che ne deriva ha il compito di ricalcolare la media della valutazione degli itinerari, e aggiornarla nell'itinerario a cui la valutazione fa riferimento.
+
+\lstinputlisting[
+  language=SQL,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{orange},
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  escapeinside={(*@}{@*)},  % per inserire LaTeX dentro listings se serve
+  literate={\$}{{\$}}1,
+]{../../sql/Trigger.sql}

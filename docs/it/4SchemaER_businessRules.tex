@@ -1,0 +1,37 @@
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.1\textwidth]{media/SchemaERDefinitivo.pdf}
+\end{figure}
+
+\newpage
+\subsection*{Business Rules}
+\textit{Ecco un elenco esaustivo di tutte le business rules:}
+\begin{itemize}
+    \item Per prenotare, bisogna essere iscritti al sito.
+    \item Il livello client non permette l’inserimento di orari normali che si sovrappongono nello stesso giorno nello stesso periodo (si veda l'entità \texttt{OrarioNormale}).
+    \item A livello client, se il periodo coincide esattamente con l’inizio e la fine di un mese, vengono visualizzati i mesi di apertura al posto delle date.
+    \item \textbf{Amministratore}: effettua il login e gestisce il sito.
+    \item \textbf{Utente}: effettua il login o si registra; può visitare il sito e prenotare.
+    \item \textbf{Guida}: Guida del parco
+    \item \textbf{GestoreParco}: effettua il login, può aggiungere pagine al blog e modificare orari.
+    \item \textbf{Escursione}: percorso autonomo senza guida; non è rappresentata nello schema ER.
+    \item \textbf{Visita guidata}: deve essere effettuata con almeno una guida, altrimenti non viene memorizzata dal sistema.
+    \item Una visita guidata può essere cancellata fino a 24 ore prima della data della prenotazione.
+    \item Quando un utente cancella il proprio account, tutte le sue recensioni e commenti saranno associati a “Utente cancellato” (si veda l’attributo \texttt{Cancellato}).
+    \item Una persona non può rivestire contemporaneamente i ruoli di \texttt{Utente}, \texttt{Amministratore}, \texttt{GestoreParco} e \texttt{Guida}: ciascun ruolo richiede la creazione di un account distinto.
+    \item Il client non permette due itinerari con lo stesso nome nello stesso parco.
+    \item La settimana parte dal lunedì (si veda il numero in \texttt{TipoGiorno}; 0 Rappresenta il lunedì, 6 Rappresenta la domenica).
+    \item \texttt{CodRegione} è la chiave esterna relativa a una potenziale entità \texttt{Regione}, ottenuta da fonti esterne.
+    \item \texttt{CodComune} è la chiave esterna relativa a una potenziale entità \texttt{Comune}, ottenuta da fonti esterne.
+    \item L'entità \texttt{PeriodoGuide} memorizza i turni di lavoro delle guide. Viene aggiornato in base ai periodi.
+    \item L'attributo \texttt{Difficoltà} dentro l'entità \textbf{Tour} è una valore compreso tra 1 e 5 e indica la complessità del tour (1 sono i tour più "semplici" mentre 5 sono quelli più "complessi").
+    \item Una volta verificata la veridicità dei documenti e ricevuto il pagamento, la prenotazione è cosiderata valida.
+    \item La chiave primaria \texttt{CF} dentro l'entità \textbf{Persona} rappresenta il codice fiscale della persona.
+    \item Con \textbf{Periodo} si intende un intervallo temporale interposto tra due date, a cui sono relazionati i blocchi orari giornalieri.
+    \item Il sistema non permette di effettuare prenotazioni multiple nel medesimo arco temporale.
+    \item Il pagamento è gestito esternamente al sistema e si rappresenta solo tramite un identificatore esterno.
+    \item Al client è dato il compito di permettere all'utente di eseguire esclusivamente prenotazioni di Tour nelle date e negli orari in cui questi siano disponibili.
+    \item Nell'entità \textbf{StoricoTour} i campi \texttt{OrarioEntrata e OrarioUscita} memorizzano sia la data che l'ora.
+    \item Al client è dato il compito di permettere all'utente di eseguire esclusivamente prenotazioni per Strutture Ricettive esclusivamente quando esse risultino con posti disponibili.
+    
+\end{itemize}

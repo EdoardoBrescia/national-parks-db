@@ -1,0 +1,40 @@
+\small
+\begin{table}[H]
+\centering
+\begin{longtable}{|p{4cm}|p{5cm}|p{3cm}|p{3cm}|}
+\hline
+
+\textbf{Termine} & \textbf{Descrizione} & \textbf{Sinonimi} & \textbf{Collegamenti} \\
+\hline
+
+\textbf{OrarioNormale} & Orari di apertura ordinari  &  & TipoGiorno  \\
+\hline
+\textbf{OrarioEccezione} & Orari fuori dagli orari di apertura ordinari (Anche rimozioni di quest'ultimi in una specifica data)  &  & TipoEccezione  \\
+\hline
+\textbf{TipoGiorno} & Rappresenta il giorno della settimana, 0 è lunedì  &  & OrarioNormale  \\
+\hline
+\textbf{TipoEccezione} & Rappresenta il tipo di orario eccezionale (Es: Rimosso, Aggiunto, etc)  &  & OrarioEccezione  \\
+\hline
+
+\textbf{Tour} & Organizzato dal sistema e consiste in una/più visite guidate &  &
+StoricoTour \newline
+Itinerario \newline
+PeriodoTour \newline
+Guida \\
+\hline
+\textbf{StoricoTour} & Memorizzazione dei tour effettuati negli anni &  &
+Tour \newline
+Presenza \newline
+Guida \\
+\hline
+\textbf{Presenza} & Registrazione delle presenze durante un tour &  & Tour \newline
+User \newline
+TipoUtente \\
+\hline
+\textbf{TipoUtente} & Tipologia di utenti presenti in un tour (senior, bambini, gruppi scolastici, altri gruppi)  &  & Presenza  \\
+\hline
+
+\end{longtable}
+\end{table}
+
+\newpage
